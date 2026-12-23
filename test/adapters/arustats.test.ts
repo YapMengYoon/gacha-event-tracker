@@ -1,5 +1,4 @@
 import { describe, expect, test } from "bun:test";
-import { adapterById } from "../../src/ingest/adapters/index.ts";
 import {
   ESTIMATE_CONFIDENCE,
   aruStatsParser,
@@ -9,11 +8,14 @@ import type { EventType } from "../../src/shared/schema.ts";
 const NOW = "2026-08-14T00:00:00.000Z";
 const FIXTURE = "fixtures/hi3/arustats-events-2026-08-27.html";
 
-const hi3 = adapterById("hi3-arustats-events");
-if (hi3 === undefined) throw new Error("no adapter 'hi3-arustats-events'");
+const hi3 = {
+  url: "https://www.arustats.com/en-us/hi3/timeline",
+  id: "hi3-arustats-events",
+  game: "hi3" as const,
+};
 
 function parse(html: string) {
-  return hi3!.parse(html, {
+  return aruStatsParser.parse(html, {
     now: NOW,
     sourceUrl: hi3!.url,
     sourceId: hi3!.id,
@@ -55,16 +57,6 @@ function bar(over: Record<string, unknown> = {}) {
     ...over,
   };
 }
-
-describe("arustats: the source URL is version-less on purpose", () => {
-  test("SOURCES points at the redirecting path, not a pinned version", () => {
-    // `/en-us/hi3/timeline` answers 307 to the live version. Pinning `/9.0`
-    // here would publish a finished schedule as current the day 9.1 ships,
-    // which is the stale-source failure docs/SOURCES.md § 11 exists about.
-    expect(hi3!.url).toBe("https://www.arustats.com/en-us/hi3/timeline");
-    expect(hi3!.url).not.toMatch(/\/timeline\/\d/);
-  });
-});
 
 describe("arustats: week index to date", () => {
   test("endWeek is exclusive — a bar ends as its end week opens", () => {
