@@ -96,7 +96,7 @@ describe("arustats: week index to date", () => {
     expect(parseRaw(html)).toHaveLength(0);
     // And a grid that no longer states readable dates is a redesign, so the
     // adapter refuses the document outright rather than reporting a quiet zero.
-    expect(() => parse(html)).toThrow(/redesigned/);
+    expect(aruStatsParser.canParse(html)).toBe(false);
   });
 
   test("boundaries are day precision at 00:00Z, and the clock is discarded", () => {
@@ -234,7 +234,7 @@ describe("arustats: canParse fails a redesign loudly", () => {
     // An empty calendar reads as "this game has nothing on" to a reader, which
     // is why the seam throws here rather than returning nothing.
     const html = page({ scheduleDates: [], scheduleActivities: [] });
-    expect(() => parse(html)).toThrow(/redesigned/);
+    expect(aruStatsParser.canParse(html)).toBe(false);
     expect(parseRaw(html)).toHaveLength(0);
   });
 });
