@@ -32,7 +32,11 @@ const snapshots = new SnapshotStore(process.env["SNAPSHOT_DIR"] ?? "snapshots");
  */
 async function latestFixture(adapterId: string, game: GameId) {
   const files = [...new Bun.Glob(`fixtures/${game}/*.html`).scanSync(".")];
-  const file = pickFixture(adapterId, game, files);
+  const file = pickFixture(
+    adapterId,
+    game,
+    files.map((f) => f.replaceAll("\\", "/")),
+  );
   if (file === undefined) {
     throw new Error(`no fixture found for ${adapterId} (fixtures/${game}/${adapterId.slice(game.length + 1)}-<date>.html)`);
   }
