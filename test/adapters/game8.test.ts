@@ -66,7 +66,7 @@ const CASES: Array<{ adapter: Adapter; fixture: string; now?: string }> = [
   // Honkai Impact 3rd. Every boundary in this expected file is a week-bucket
   // edge the source labels `ESTIMATED WEEK`, not an announced date — see
   // src/ingest/parsers/arustats.ts and docs/SOURCES.md § 14.
-  { adapter: adapter("hi3-arustats-events"), fixture: "fixtures/hi3/arustats-events-2026-08-27" },
+  { adapter: adapter("hi3-sra-events"), fixture: "fixtures/hi3/sra-events-2026-12-23" },
   // Punishing: Gray Raven (karendar.com). Exact UTC timestamps for the Global server.
   { adapter: adapter("pgr-karendar-events"), fixture: "fixtures/pgr/karendar-events-2026-09-12" },
   // Star Rail's Nameless Honor pass history (Fandom, `fandomtable` parser).
