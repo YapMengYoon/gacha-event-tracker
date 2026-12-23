@@ -11,6 +11,7 @@ import { karendarParser } from "./karendar.ts";
 import { stellaSoraWikiParser } from "./stellasora.ts";
 import { wikiGgParser } from "./wikigg.ts";
 import type { SourceParser } from "./types.ts";
+import { sraParser } from "./sra.ts";
 
 /**
  * Every known site template. Adding a source for a site already listed here is
@@ -18,6 +19,7 @@ import type { SourceParser } from "./types.ts";
  * here and one line below.
  */
 export const PARSERS: SourceParser[] = [
+  sraParser,
   game8Parser,
   wikiGgParser,
   arknightsWikiParser,
